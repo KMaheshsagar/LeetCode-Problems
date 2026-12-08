@@ -3,16 +3,13 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        i=-1
-        j=len(nums)
-        k=0
-        while k<j:
-            if nums[k]==0:
-                i+=1
-                nums[i],nums[k]=nums[k],nums[i]
-                k+=1
-            elif nums[k]==2:
-                j-=1
-                nums[j],nums[k]=nums[k],nums[j]
-            else:
-                k+=1
+        f_arr=[0]*3
+        for i in range(0,len(nums)):
+            f_arr[nums[i]]+=1
+        j=0
+        for i in range(0,len(f_arr)):
+            while f_arr[i]:
+                nums[j]=i
+                j+=1
+                f_arr[i]-=1
+                
